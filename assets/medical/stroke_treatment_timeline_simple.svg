@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="800" height="600" fill="#f8f9fa"/>
+
+  <!-- Title -->
+  <text x="400" y="40" font-family="Arial, sans-serif" font-size="28" font-weight="bold" text-anchor="middle" fill="#2c3e50">
+    Stroke Treatment Timeline
+  </text>
+  <text x="400" y="70" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#e74c3c">
+    TIME LOST = BRAIN LOST
+  </text>
+
+  <!-- Timeline bar -->
+  <line x1="100" y1="200" x2="700" y2="200" stroke="#333" stroke-width="4"/>
+
+  <!-- Time markers -->
+  <g font-family="Arial, sans-serif" font-size="14" fill="#333">
+    <line x1="100" y1="190" x2="100" y2="210" stroke="#333" stroke-width="3"/>
+    <text x="100" y="230" text-anchor="middle" font-weight="bold">0h</text>
+
+    <line x1="250" y1="190" x2="250" y2="210" stroke="#333" stroke-width="3"/>
+    <text x="250" y="230" text-anchor="middle" font-weight="bold">3h</text>
+
+    <line x1="325" y1="190" x2="325" y2="210" stroke="#333" stroke-width="2"/>
+    <text x="325" y="230" text-anchor="middle">4.5h</text>
+
+    <line x1="400" y1="190" x2="400" y2="210" stroke="#333" stroke-width="3"/>
+    <text x="400" y="230" text-anchor="middle" font-weight="bold">6h</text>
+
+    <line x1="700" y1="190" x2="700" y2="210" stroke="#333" stroke-width="3"/>
+    <text x="700" y="230" text-anchor="middle" font-weight="bold">24h</text>
+  </g>
+
+  <!-- Golden Hour -->
+  <rect x="100" y="260" width="100" height="80" fill="#ffd700" fill-opacity="0.8" stroke="#f39c12" stroke-width="3" rx="8"/>
+  <text x="150" y="290" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#7d6608">
+    GOLDEN
+  </text>
+  <text x="150" y="310" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#7d6608">
+    HOUR
+  </text>
+  <text x="150" y="330" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#5d4e08">
+    Best outcome
+  </text>
+
+  <!-- tPA Window -->
+  <rect x="100" y="360" width="225" height="80" fill="#27ae60" fill-opacity="0.7" stroke="#229954" stroke-width="3" rx="8"/>
+  <text x="212" y="390" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="white">
+    tPA Window
+  </text>
+  <text x="212" y="410" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="white">
+    Clot-busting medication
+  </text>
+  <text x="212" y="428" font-family="Arial, sans-serif" font-size="13" text-anchor="middle" fill="white">
+    IV administration
+  </text>
+
+  <!-- Thrombectomy Window -->
+  <rect x="100" y="460" width="600" height="80" fill="#3498db" fill-opacity="0.7" stroke="#2874a6" stroke-width="3" rx="8"/>
+  <text x="400" y="490" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="white">
+    Thrombectomy Window (up to 24 hours)
+  </text>
+  <text x="400" y="513" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="white">
+    Mechanical clot removal via catheter
+  </text>
+  <text x="400" y="533" font-family="Arial, sans-serif" font-size="13" text-anchor="middle" fill="white">
+    For large vessel occlusions with salvageable brain tissue
+  </text>
+
+  <!-- Clock icon (simplified, no emoji) -->
+  <circle cx="700" cy="120" r="40" fill="white" stroke="#e74c3c" stroke-width="4"/>
+  <line x1="700" y1="120" x2="700" y2="95" stroke="#e74c3c" stroke-width="4"/>
+  <line x1="700" y1="120" x2="715" y2="120" stroke="#e74c3c" stroke-width="4"/>
+  <text x="700" y="130" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" fill="#e74c3c">!</text>
+
+  <!-- Warning (no emoji) -->
+  <text x="400" y="570" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#e74c3c">
+    WARNING: CALL 911 IMMEDIATELY - DO NOT DELAY!
+  </text>
+</svg>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="800" height="600" fill="#f8f9fa"/>
+
+  <!-- Title -->
+  <text x="400" y="40" font-family="Arial, sans-serif" font-size="28" font-weight="bold" text-anchor="middle" fill="#2c3e50">
+    Bell's Palsy vs Stroke: Facial Nerve Comparison
+  </text>
+
+  <!-- Left Side - Central Lesion (Stroke) -->
+  <g>
+    <text x="200" y="80" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#e74c3c">
+      STROKE (Central)
+    </text>
+
+    <!-- Face outline -->
+    <ellipse cx="200" cy="250" rx="90" ry="120" fill="#fde8e8" stroke="#333" stroke-width="2"/>
+
+    <!-- Eyes -->
+    <circle cx="170" cy="220" r="12" fill="#333"/>
+    <circle cx="230" cy="220" r="12" fill="#333"/>
+
+    <!-- Forehead lines (NORMAL - bilateral) -->
+    <path d="M 140 180 Q 170 170 200 180" stroke="#27ae60" stroke-width="3" fill="none"/>
+    <path d="M 200 180 Q 230 170 260 180" stroke="#27ae60" stroke-width="3" fill="none"/>
+
+    <!-- Mouth (AFFECTED - drooping on right) -->
+    <path d="M 160 280 Q 200 270 240 285" stroke="#e74c3c" stroke-width="4" fill="none"/>
+
+    <!-- Labels -->
+    <text x="200" y="400" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" fill="#27ae60" font-weight="bold">
+      ✓ Forehead SPARED
+    </text>
+    <text x="200" y="425" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" fill="#e74c3c" font-weight="bold">
+      ✗ Lower face affected
+    </text>
+    <text x="200" y="450" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#666">
+      Can raise eyebrows
+    </text>
+  </g>
+
+  <!-- Right Side - Peripheral Lesion (Bell's Palsy) -->
+  <g>
+    <text x="600" y="80" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#9b59b6">
+      BELL'S PALSY (Peripheral)
+    </text>
+
+    <!-- Face outline -->
+    <ellipse cx="600" cy="250" rx="90" ry="120" fill="#f0e8f8" stroke="#333" stroke-width="2"/>
+
+    <!-- Eyes -->
+    <circle cx="570" cy="220" r="12" fill="#333"/>
+    <circle cx="630" cy="220" r="12" fill="#333"/>
+
+    <!-- Forehead (AFFECTED - entire side) -->
+    <path d="M 540 180 L 560 190" stroke="#e74c3c" stroke-width="3" fill="none"/>
+    <path d="M 640 180 L 660 190" stroke="#27ae60" stroke-width="3" fill="none"/>
+
+    <!-- Mouth (AFFECTED - entire side drooping) -->
+    <path d="M 560 280 Q 600 270 640 290" stroke="#e74c3c" stroke-width="4" fill="none"/>
+
+    <!-- Labels -->
+    <text x="600" y="400" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" fill="#e74c3c" font-weight="bold">
+      ✗ ENTIRE face affected
+    </text>
+    <text x="600" y="425" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" fill="#e74c3c" font-weight="bold">
+      Including forehead
+    </text>
+    <text x="600" y="450" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#666">
+      Cannot raise eyebrow
+    </text>
+  </g>
+
+  <!-- Bottom explanation -->
+  <rect x="50" y="490" width="700" height="90" fill="#e8f4f8" stroke="#3498db" stroke-width="2" rx="8"/>
+  <text x="400" y="520" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#2c3e50">
+    KEY: Facial nerve (CN VII) innervation
+  </text>
+  <text x="400" y="545" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#34495e">
+    STROKE: Upper face has bilateral brain control → forehead spared
+  </text>
+  <text x="400" y="565" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#34495e">
+    BELL'S PALSY: Facial nerve itself affected → entire half of face paralyzed
+  </text>
+</svg>
