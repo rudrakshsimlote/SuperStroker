@@ -21,6 +21,7 @@ import { ParentReportScreen } from './src/screens/ParentReportScreen';
 import { RPGStoryMode } from './src/screens/RPGStoryMode';
 import { CloudTTSService } from './src/services/CloudTTSService';
 import { AudioNarrationService } from './src/services/AudioNarrationService';
+import { HapticService } from './src/services/HapticService';
 import { TTS_CONFIG } from './src/config/tts-config';
 import { EquipmentUnlockScreen } from './src/screens/EquipmentUnlockScreen';
 import { EquipmentCollectionScreen } from './src/screens/EquipmentCollectionScreen';
@@ -33,8 +34,16 @@ function AppNavigator() {
   const routeNameRef = useRef<string | undefined>(undefined);
 
   useEffect(() => {
-    // Initialize cloud TTS service for natural voices
-    CloudTTSService.initialize(TTS_CONFIG.OPENAI_API_KEY || undefined);
+    // Initialize services
+    const initializeServices = async () => {
+      // Initialize cloud TTS service for natural voices
+      await CloudTTSService.initialize(TTS_CONFIG.OPENAI_API_KEY || undefined);
+      
+      // Initialize haptic feedback service
+      await HapticService.initialize();
+    };
+    
+    initializeServices();
   }, []);
 
   // Stop audio when navigation state changes

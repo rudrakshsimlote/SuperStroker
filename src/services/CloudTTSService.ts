@@ -1,4 +1,4 @@
-import { Audio } from 'expo-av';
+import { createAudioPlayer, setAudioModeAsync, AudioPlayer } from 'expo-audio';
 import * as Speech from 'expo-speech';
 import { Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -9,7 +9,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
  * Falls back to optimized device TTS when API key not configured
  */
 export class CloudTTSService {
-  private static sound: Audio.Sound | null = null;
+  private static sound: AudioPlayer | null = null;
   private static isPlaying = false;
   private static currentVoice: Speech.Voice | null = null;
   private static availableVoices: Speech.Voice[] = [];
@@ -34,11 +34,11 @@ export class CloudTTSService {
       }
 
       // Initialize audio mode
-      await Audio.setAudioModeAsync({
-        allowsRecordingIOS: false,
-        playsInSilentModeIOS: true,
-        staysActiveInBackground: false,
-        shouldDuckAndroid: true,
+      await setAudioModeAsync({
+        allowsRecording: false,
+        playsInSilentMode: true,
+        shouldPlayInBackground: false,
+        interruptionModeAndroid: 'duckOthers',
       });
 
       // Load device voices for fallback
@@ -222,22 +222,22 @@ export class CloudTTSService {
 
         if (audioUri) {
           try {
-            // Play the audio file
-            const { sound } = await Audio.Sound.createAsync(
-              { uri: audioUri },
-              { shouldPlay: true }
-            );
-
-            this.sound = sound;
+            // Create and play the audio file
+            this.sound = createAudioPlayer({ uri: audioUri });
+            this.sound.play();
 
             // Wait for audio to finish playing
             return new Promise<void>((resolve) => {
-              sound.setOnPlaybackStatusUpdate((status) => {
-                if (status.isLoaded && status.didJustFinish) {
+              const listener = () => {
+                if (this.sound && this.sound.currentStatus.didJustFinish) {
                   this.isPlaying = false;
+                  this.sound.removeListener('playbackStatusUpdate', listener);
                   resolve();
                 }
-              });
+              };
+              if (this.sound) {
+                this.sound.addListener('playbackStatusUpdate', listener);
+              }
             });
           } catch (audioError) {
             console.error('Audio playback error:', audioError);
@@ -314,13 +314,10 @@ export class CloudTTSService {
       // Stop cloud TTS audio
       if (this.sound) {
         try {
-          const status = await this.sound.getStatusAsync();
-          if (status.isLoaded) {
-            await this.sound.stopAsync();
-            await this.sound.unloadAsync();
-          }
+          this.sound.pause();
+          this.sound.remove();
         } catch (soundError) {
-          // Sound might already be unloaded, ignore
+          // Sound might already be removed, ignore
         } finally {
           this.sound = null;
         }

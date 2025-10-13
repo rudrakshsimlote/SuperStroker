@@ -8,8 +8,8 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import * as Haptics from 'expo-haptics';
-import { Audio } from 'expo-av';
+import { HapticService } from '../services/HapticService';
+import { createAudioPlayer } from 'expo-audio';
 import { Colors, Spacing, BorderRadius, Typography, Shadows } from '../theme/design';
 import {
   SparkleIcon,
@@ -62,22 +62,22 @@ export const AchievementNotification: React.FC<AchievementNotificationProps> = (
 
   const playAchievementAnimation = async () => {
     // Haptic feedback (primary notification method)
-    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+    HapticService.achievementUnlocked();
 
     // Play achievement sound (optional, falls back silently if unavailable)
     try {
-      const { sound } = await Audio.Sound.createAsync(
-        require('../../assets/sounds/achievement.mp3'),
-        { shouldPlay: true, volume: 0.8 }
-      );
-      await sound.playAsync();
+      const sound = createAudioPlayer(require('../../assets/sounds/achievement.mp3'));
+      sound.volume = 0.8;
+      sound.play();
 
-      // Unload after playing
-      sound.setOnPlaybackStatusUpdate((status) => {
-        if (status.isLoaded && status.didJustFinish) {
-          sound.unloadAsync();
+      // Remove after playing
+      const listener = () => {
+        if (sound.currentStatus.didJustFinish) {
+          sound.removeListener('playbackStatusUpdate', listener);
+          sound.remove();
         }
-      });
+      };
+      sound.addListener('playbackStatusUpdate', listener);
     } catch (error) {
       // Sound file not available - silently fall back to haptic only
       // This is expected and not an error condition

@@ -15,6 +15,7 @@ import { useNavigation } from '@react-navigation/native';
 import { Colors, Spacing, BorderRadius, Typography, Shadows } from '../theme/design';
 import { PlayIcon, TrophyIcon, HeartIcon } from '../components/Icons';
 import { CloudTTSService } from '../services/CloudTTSService';
+import { HapticService } from '../services/HapticService';
 import { SimpleAnimatedCharacter } from '../components/SimpleAnimatedCharacter';
 import { getSimpleGrandmaAnimation, getSimpleSamAnimation } from '../utils/spriteConfigs';
 
@@ -91,6 +92,7 @@ export const StartScreen: React.FC = () => {
   }, []);
 
   const handleStart = () => {
+    HapticService.buttonPress();
     CloudTTSService.speakCharacter('sam', "Let's begin your hero training!");
     // Navigate to onboarding to create profile
     setTimeout(() => {

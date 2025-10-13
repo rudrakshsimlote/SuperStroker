@@ -4,7 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Accelerometer } from 'expo-sensors';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useNavigation } from '@react-navigation/native';
-import * as Haptics from 'expo-haptics';
+import { HapticService } from '../services/HapticService';
 import { usePlayer } from '../context/PlayerContext';
 import { Colors, Spacing, BorderRadius, Typography, Shadows } from '../theme/design';
 import { ArrowLeftIcon, WarningIcon, CheckIcon, DropletIcon } from '../components/Icons';
@@ -76,7 +76,7 @@ export const BalanceChallengeGame: React.FC<BalanceChallengeGameProps> = ({ rout
       setHasStartedTilting(true);
       setGrannyTiltDirection('right');
       CloudTTSService.speakCharacter('grandma', "Oh! Feeling wobbly!");
-      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+      HapticService.balanceLoss();
     }
 
     // Change direction at specified intervals
@@ -85,7 +85,7 @@ export const BalanceChallengeGame: React.FC<BalanceChallengeGameProps> = ({ rout
         const newDir = prev === 'right' ? 'left' : 'right';
         const messages = ["Whoa!", "Getting dizzy!", "Help me balance!"];
         CloudTTSService.speakCharacter('grandma', messages[Math.floor(Math.random() * messages.length)]);
-        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+        HapticService.balanceLoss();
         return newDir;
       });
     }
@@ -210,7 +210,7 @@ export const BalanceChallengeGame: React.FC<BalanceChallengeGameProps> = ({ rout
       }),
     ]).start();
 
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy);
+    HapticService.heavyTap();
 
     // Game over if too many spills
     if (spills >= 5) {

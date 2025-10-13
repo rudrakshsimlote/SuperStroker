@@ -10,7 +10,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useNavigation } from '@react-navigation/native';
-import * as Haptics from 'expo-haptics';
+import { HapticService } from '../services/HapticService';
 import { usePlayer } from '../context/PlayerContext';
 import { Colors, Spacing, BorderRadius, Typography, Shadows } from '../theme/design';
 import { ArrowLeftIcon, CheckIcon, CloseIcon, LightbulbIcon, SmileyIcon } from '../components/Icons';
@@ -163,7 +163,7 @@ export const FaceDetectiveGame: React.FC<FaceDetectiveGameProps> = ({ route }) =
       setCorrectAnswers(prev => prev + 1);
       setScore(prev => prev + 100);
 
-      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+      HapticService.faceCorrect();
       await CloudTTSService.speakCharacter('sam', 'Correct! That face shows drooping - a stroke warning sign!');
 
       setTimeout(() => {
@@ -177,7 +177,7 @@ export const FaceDetectiveGame: React.FC<FaceDetectiveGameProps> = ({ route }) =
       // Wrong answer
       setIsCorrect(false);
 
-      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
+      HapticService.error();
 
       // Wait for audio to complete before allowing retry
       await CloudTTSService.speakCharacter('grandma', 'Not quite! Look more carefully at the faces. Try again!');

@@ -10,7 +10,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BlurView } from 'expo-blur';
 import { LinearGradient } from 'expo-linear-gradient';
-import * as Haptics from 'expo-haptics';
+import { HapticService } from '../services/HapticService';
 import { Colors, Spacing, Typography, BorderRadius, Shadows } from '../theme/design';
 import { GameControllerIcon, BookIcon, UserIcon } from './Icons';
 
@@ -77,9 +77,7 @@ const TabButton: React.FC<{
 
   const handlePress = () => {
     // Haptic feedback
-    if (Platform.OS === 'ios') {
-      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-    }
+    HapticService.tabSwitch();
 
     // Press animation
     Animated.sequence([
