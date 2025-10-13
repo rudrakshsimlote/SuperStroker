@@ -1,12 +1,39 @@
 {
   "name": "stroke-superhero-expo",
   "version": "1.0.0",
+  "description": "Interactive educational mobile app teaching children stroke recognition through BE FAST games",
   "main": "index.ts",
+  "keywords": [
+    "react-native",
+    "expo",
+    "typescript",
+    "healthcare",
+    "education",
+    "mobile-app",
+    "stroke-awareness",
+    "games",
+    "accessibility",
+    "be-fast"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/stroke-superhero-expo.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/stroke-superhero-expo/issues"
+  },
+  "homepage": "https://github.com/yourusername/stroke-superhero-expo#readme",
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "lint": "npx @typescript-eslint/eslint-plugin",
+    "type-check": "npx tsc --noEmit",
+    "build": "expo export --platform web",
+    "test": "echo \"Tests coming soon\" && exit 0"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "^2.2.0",
